@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Школьная Арена: Все Предметы и Программы Мира</title>
+  <style>
+    :root {
+      --bg-desk: #e8eef5;
+      --paper: #fcfbf7;
+      --grid: rgba(147, 197, 253, 0.36);
+      --margin-red: rgba(239, 68, 68, 0.45);
+      --ink: #1e293b;
+      --ink-muted: #475569;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --green: #10b981;
+      --green-dark: #059669;
+      --green-soft: #ecfdf5;
+      --red: #ef4444;
+      --red-soft: #fef2f2;
+      --amber: #f59e0b;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --border: #cbd5e1;
+      --shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.12), 0 4px 10px rgba(15, 23, 42, 0.05);
+      --radius: 20px;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Inter, Arial, sans-serif;
+      --font-mono: ui-monospace, 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-desk);
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.dark-theme {
+      --bg-desk: #0f172a;
+      --paper: #1e293b;
+      --grid: rgba(148, 163, 184, 0.14);
+      --margin-red: rgba(248, 113, 113, 0.38);
+      --ink: #f1f5f9;
+      --ink-muted: #94a3b8;
+      --border: #334155;
+      --blue-soft: #1e3a8a;
+      --green-soft: #064e3b;
+      --red-soft: #7f1d1d;
+      --amber-soft: #78350f;
+      --purple-soft: #4c1d95;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    body.dark-theme .topbar { background: rgba(15, 23, 42, 0.94); }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+    .brand-title { font-weight: 800; font-size: 16px; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--blue); font-weight: 600; }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+    }
+    body.dark-theme .stat-pill { background: #1e293b; color: #f1f5f9; }
+    .stat-pill.rank { background: var(--purple-soft); border-color: #c4b5fd; color: var(--purple); }
+    .stat-pill.xp { background: var(--amber-soft); border-color: #fcd34d; color: #b45309; }
+    .stat-pill.coins { background: #fefce8; border-color: #fde047; color: #a16207; }
+    .stat-pill.streak { background: var(--green-soft); border-color: #a7f3d0; color: var(--green-dark); }
+    body.dark-theme .stat-pill.rank { color: #e9d5ff; }
+    body.dark-theme .stat-pill.xp { color: #fde68a; }
+    body.dark-theme .stat-pill.coins { background: #422006; color: #fef08a; }
+    body.dark-theme .stat-pill.streak { color: #a7f3d0; }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.dark-theme .icon-btn { background: #1e293b; color: #f1f5f9; }
+
+    .subjects-bar {
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      overflow-x: auto;
+    }
+    body.dark-theme .subjects-bar { background: #0f172a; border-top-color: #1e293b; }
+
+    .subjects-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      gap: 8px;
+      min-width: max-content;
+    }
+    .subj-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background: #fff;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      transition: all 0.15s ease;
+    }
+    body.dark-theme .subj-tab { background: #1e293b; color: #cbd5e1; }
+    .subj-tab:hover { border-color: #93c5fd; color: var(--ink); }
+    .subj-tab.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue-dark);
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.28);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 14px 32px;
+      flex: 1;
+    }
+    .notebook {
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border: 2px solid #bfdbfe;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 24px 28px 54px;
+      position: relative;
+      animation: popIn 0.22s ease;
+    }
+    body.dark-theme .notebook { border-color: #334155; }
+    .notebook::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 36px;
+      width: 2px;
+      background: var(--margin-red);
+      pointer-events: none;
+    }
+    @media (max-width: 640px) {
+      .notebook { padding: 18px 14px 22px 26px; }
+      .notebook::before { left: 14px; }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .shake { animation: shake 0.3s ease; }
+
+    h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; line-height: 1.15; margin-bottom: 6px; }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 800; margin-bottom: 10px; }
+    .lead { font-size: 14px; color: var(--ink-muted); margin-bottom: 18px; line-height: 1.45; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .btn:active { transform: translateY(2px); }
+    .btn-primary { background: linear-gradient(180deg, #3b82f6, #2563eb); color: #fff; box-shadow: 0 3px 0 var(--blue-dark); }
+    .btn-success { background: linear-gradient(180deg, #10b981, #059669); color: #fff; box-shadow: 0 3px 0 #047857; }
+    .btn-warning { background: linear-gradient(180deg, #fbbf24, #f59e0b); color: #451a03; box-shadow: 0 3px 0 #d97706; }
+    .btn-light { background: #fff; color: var(--ink); border: 2px solid var(--border); }
+    body.dark-theme .btn-light { background: #1e293b; color: #f1f5f9; border-color: #334155; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 10px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 900px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .grid-6 { grid-template-columns: repeat(3, 1fr); } .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+    body.dark-theme .card { background: #0f172a; color: #f1f5f9; }
+    .card:hover { border-color: #60a5fa; transform: translateY(-1px); }
+    .card.active { border-color: var(--blue); background: var(--blue-soft); }
+    .card-title { font-weight: 800; font-size: 14px; margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+    .card-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.35; }
+
+    .grade-btn {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    body.dark-theme .grade-btn { background: #0f172a; color: #f1f5f9; }
+    .grade-btn.active { background: #4f46e5; border-color: #3730a3; color: #fff; }
+
+    .curriculum-note {
+      margin-top: 8px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      font-size: 12.5px;
+      color: #1e40af;
+      font-weight: 600;
+    }
+    body.dark-theme .curriculum-note { background: #1e3a8a; border-color: #2563eb; color: #dbeafe; }
+
+    .section-box { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px dashed var(--border); }
+    .section-box:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+    .diff-pills { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    .diff-btn {
+      padding: 6px 12px; border-radius: 999px; border: 2px solid var(--border);
+      background: #fff; color: var(--ink-muted); font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    body.dark-theme .diff-btn { background: #0f172a; color: #cbd5e1; }
+    .diff-btn.active { background: var(--blue); border-color: var(--blue-dark); color: #fff; }
+
+    .game-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue-soft);
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    body.dark-theme .badge { color: #dbeafe; border-color: #3b82f6; }
+
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      transition: width 0.3s ease;
+    }
+
+    .step-banner {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    body.dark-theme .step-banner { background: #1e3a8a; border-color: #3b82f6; color: #eff6ff; }
+    .step-banner.warn { background: var(--amber-soft); border-color: #fbbf24; color: #92400e; }
+    body.dark-theme .step-banner.warn { background: #78350f; color: #fef3c7; }
+
+    .arena {
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* СТОЛБИКИ */
+    .col-board {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      font-family: var(--font-mono);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    body.dark-theme .col-board { background: #0f172a; }
+    .col-row { display: flex; align-items: center; gap: 4px; }
+    .col-line { width: 100%; height: 3px; background: var(--ink); margin: 5px 0; border-radius: 2px; }
+    .digit-cell {
+      width: 42px;
+      height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 800;
+      border-radius: 10px;
+    }
+    @media (max-width: 480px) { .digit-cell { width: 34px; height: 38px; font-size: 21px; } }
+    .digit-cell.op { color: var(--red); width: 26px; font-size: 24px; }
+    .digit-cell.op-mul { color: var(--blue); width: 26px; font-size: 24px; }
+    .digit-cell.highlight-col { background: #fef9c3; box-shadow: inset 0 0 0 2px #facc15; color: #713f12; }
+    .digit-cell.answer-slot {
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
+      color: var(--blue-dark);
+    }
+    body.dark-theme .digit-cell.answer-slot { background: #1e293b; color: #93c5fd; }
+    .digit-cell.answer-slot.active {
+      border: 2.5px solid var(--blue);
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+    .digit-cell.answer-slot.done {
+      border: 2px solid #86efac;
+      background: #ecfdf5;
+      color: #065f46;
+    }
+    .digit-cell.empty-shift {
+      background: #e2e8f0;
+      border: 1px dashed #94a3b8;
+      color: #64748b;
+      font-size: 14px;
+    }
+    .carry-cell {
+      width: 42px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #dc2626;
+      font-family: var(--font-mono);
+    }
+    @media (max-width: 480px) { .carry-cell { width: 34px; font-size: 11px; } }
+    .carry-badge { background: #fee2e2; border: 1px solid #fca5a5; border-radius: 6px; padding: 0 4px; }
+    .carry-badge.nine { background: #ffedd5; border-color: #fdba74; color: #c2410c; }
+    .carry-badge.plus10 { background: #dbeafe; border-color: #93c5fd; color: #1d4ed8; }
+
+    /* ДЕЛЕНИЕ УГОЛКОМ */
+    .ugolok-wrap {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      font-family: var(--font-mono);
+      display: inline-flex;
+      align-items: flex-start;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    body.dark-theme .ugolok-wrap { background: #0f172a; }
+    .ugolok-left { padding-right: 16px; min-width: 140px; }
+    .ugolok-right { border-left: 3px solid var(--ink); min-width: 110px; }
+    .ugolok-divisor {
+      border-bottom: 3px solid var(--ink);
+      padding: 4px 12px 8px;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+    .ugolok-quotient {
+      padding: 8px 12px 4px;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--green-dark);
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .ugolok-dividend { font-size: 28px; font-weight: 800; letter-spacing: 3px; margin-bottom: 6px; display: flex; }
+    .ugolok-dividend span { padding: 2px 4px; border-radius: 6px; }
+    .ugolok-dividend span.sel { background: #fef08a; box-shadow: inset 0 0 0 2px #eab308; color: #713f12; }
+    .ugolok-step-log { font-size: 18px; line-height: 1.5; }
+    .ugolok-sub-line { border-bottom: 2px solid var(--ink); display: inline-block; padding-bottom: 1px; margin-bottom: 2px; min-width: 44px; text-align: right; }
+
+    /* ЭКРАННАЯ КЛАВИАТУРА */
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+      max-width: 420px;
+      width: 100%;
+      margin: 12px auto 0;
+    }
+    @media (max-width: 480px) { .numpad { grid-template-columns: repeat(4, 1fr); } }
+    .num-key {
+      padding: 11px 6px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--border);
+    }
+    body.dark-theme .num-key { background: #1e293b; color: #f1f5f9; }
+    .num-key.key-del { background: #fef2f2; color: var(--red); border-color: #fecaca; font-size: 14px; }
+    .num-key.key-ok { background: var(--green); color: #fff; border-color: var(--green-dark); font-size: 14px; grid-column: span 2; }
+
+    /* ВИКТОРИНА И КОД */
+    .quiz-prompt {
+      font-size: clamp(18px, 2.3vw, 23px);
+      font-weight: 800;
+      text-align: center;
+      max-width: 680px;
+      line-height: 1.4;
+      white-space: pre-line;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 600px;
+    }
+    @media (max-width: 520px) { .options-grid { grid-template-columns: 1fr; } }
+    .opt-btn {
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+    }
+    body.dark-theme .opt-btn { background: #0f172a; color: #f1f5f9; }
+    .opt-btn:hover { border-color: #60a5fa; background: var(--blue-soft); }
+    .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #065f46; }
+    .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+
+    .code-editor {
+      width: 100%;
+      max-width: 640px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 2px solid #334155;
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: left;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+    }
+    .code-editor-bar {
+      background: #1e293b;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #334155;
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    .code-dots { display: inline-flex; gap: 6px; }
+    .code-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .code-dot.r { background: #ef4444; }
+    .code-dot.y { background: #f59e0b; }
+    .code-dot.g { background: #10b981; }
+    .code-body {
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .tok-kw { color: #c084fc; font-weight: 700; }
+    .tok-str { color: #86efac; }
+    .tok-num { color: #fdba74; }
+    .tok-fn { color: #60a5fa; }
+    .tok-tag { color: #f472b6; }
+    .tok-attr { color: #fcd34d; }
+    .tok-cm { color: #64748b; font-style: italic; }
+
+    .geo-grid { display: inline-grid; border: 3px solid var(--blue-dark); background: rgba(59, 130, 246, 0.12); }
+    .geo-cell { width: 24px; height: 24px; border: 1px solid rgba(37, 99, 235, 0.28); }
+    .text-ans-input {
+      width: 180px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2.5px solid #93c5fd;
+      background: #fff;
+      color: var(--ink);
+    }
+    body.dark-theme .text-ans-input { background: #0f172a; color: #f1f5f9; }
+
+    .hint-box {
+      margin-top: 12px;
+      background: var(--amber-soft);
+      border: 2px solid #fcd34d;
+      border-radius: 14px;
+      padding: 11px 15px;
+      font-size: 13.5px;
+      color: #78350f;
+    }
+    body.dark-theme .hint-box { color: #fef3c7; }
+    .feedback-box {
+      margin-top: 12px;
+      border-radius: 14px;
+      padding: 11px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .feedback-box.ok { background: var(--green-soft); border: 2px solid #6ee7b7; color: #065f46; }
+    .feedback-box.err { background: var(--red-soft); border: 2px solid #fca5a5; color: #991b1b; }
+    body.dark-theme .feedback-box.ok { color: #d1fae5; }
+    body.dark-theme .feedback-box.err { color: #fecaca; }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .summary-box { text-align: center; padding: 12px 0; }
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 460px;
+      margin: 16px auto 20px;
+    }
+    .sum-card { background: #fff; border: 2px solid var(--border); border-radius: 14px; padding: 12px; }
+    body.dark-theme .sum-card { background: #0f172a; }
+    .sum-label { font-size: 11px; text-transform: uppercase; font-weight: 800; color: #64748b; }
+    .sum-val { font-size: 22px; font-weight: 800; margin-top: 2px; }
+
+    /* МОДАЛКИ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      padding: 16px;
+    }
+    .modal-card {
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 620px;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    }
+    body.dark-theme .modal-card { background: #1e293b; color: #f1f5f9; }
+    .plugin-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+    }
+    body.dark-theme .plugin-card { background: #0f172a; }
+    .toggle-btn {
+      padding: 7px 14px; border-radius: 999px; border: none;
+      font-weight: 800; font-size: 12px; cursor: pointer; min-width: 72px;
+    }
+    .toggle-btn.on { background: var(--green); color: #fff; }
+    .toggle-btn.off { background: #cbd5e1; color: #334155; }
+    .json-area {
+      width: 100%; min-height: 130px; font-family: var(--font-mono); font-size: 12px;
+      padding: 10px; border-radius: 12px; border: 2px solid var(--border);
+      background: #fff; color: var(--ink); margin: 8px 0;
+    }
+    body.dark-theme .json-area { background: #0f172a; color: #e2e8f0; }
+
+    .teacher-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    .teacher-table th, .teacher-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    .teacher-table th { background: #f8fafc; font-weight: 800; font-size: 11px; text-transform: uppercase; color: #64748b; }
+    body.dark-theme .teacher-table th { background: #0f172a; color: #94a3b8; }
+
+    .hidden { display: none !important; }
+    footer { text-align: center; font-size: 12px; color: #64748b; padding: 14px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" onclick="showHome()">
+        <div class="brand-icon">🎓</div>
+        <div>
+          <div class="brand-title">Школьная Арена</div>
+          <div class="brand-sub">Все предметы и программы мира</div>
+        </div>
+      </button>
+
+      <div class="stats-row">
+        <div class="stat-pill rank"><span>🏅</span><span id="stat-rank">Новичок</span></div>
+        <div class="stat-pill xp"><span>⭐</span><span id="stat-xp">0</span> XP</div>
+        <div class="stat-pill coins"><span>🪙</span><span id="stat-coins">0</span></div>
+        <div class="stat-pill streak"><span>🔥</span><span id="stat-streak">0</span></div>
+        <button class="btn btn-light btn-sm" onclick="showHome()">🏠 Главная</button>
+        <button class="btn btn-light btn-sm" onclick="openTeacherReport()">📊 Учителю</button>
+        <button class="btn btn-light btn-sm" onclick="openPluginsScreen()">🧩 Плагины</button>
+        <button class="btn btn-light btn-sm" onclick="openSupportModal()" style="border-color:#f9a8d4; color:#be185d;">💖 Поддержать автора</button>
+        <button class="icon-btn" id="btn-sound" onclick="toggleSound()" title="Звук">🔊</button>
+      </div>
+    </div>
+
+    <nav class="subjects-bar">
+      <div class="subjects-inner" id="subjects-tabs"></div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ГЛАВНОЕ МЕНЮ -->
+    <section id="screen-menu" class="notebook">
+      <h1>Учись по шагам, без спешки и зубрёжки!</h1>
+      <p class="lead">Выбери страну, класс и предмет. В математике каждый столбик разбирается по разрядам, а в информатике можно учить языки программирования прямо в редакторе кода.</p>
+
+      <div class="section-box">
+        <h2>1. Страна и программа обучения</h2>
+        <div class="grid-4" id="country-grid"></div>
+      </div>
+
+      <div class="section-box">
+        <h2>2. Класс (1–6)</h2>
+        <div class="grid-6" id="grade-grid"></div>
+        <div class="curriculum-note" id="curriculum-note"></div>
+      </div>
+
+      <div id="menu-subject-content"></div>
+    </section>
+
+    <!-- ИГРА -->
+    <section id="screen-game" class="notebook hidden">
+      <div class="game-head">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-light btn-sm" onclick="showHome()">← В меню</button>
+          <span class="badge" id="game-badge"></span>
+          <span class="timer-pill hidden" id="timer-pill">⏱ <span id="timer-sec">60</span>с</span>
+        </div>
+        <div class="stat-pill">Задача <span id="q-current" style="color:var(--blue)">1</span> / <span id="q-total">5</span></div>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div id="step-banner" class="step-banner hidden"></div>
+      <div class="arena" id="arena"></div>
+      <div id="numpad-wrap" class="numpad hidden"></div>
+      <div id="hint-box" class="hint-box hidden"></div>
+      <div id="feedback-box" class="feedback-box hidden"></div>
+
+      <div class="actions-bar">
+        <button class="btn btn-warning btn-sm" onclick="showHint()">💡 Подсказка</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btn-check" onclick="submitCurrentInput()">Проверить ✓</button>
+          <button class="btn btn-success hidden" id="btn-next" onclick="nextQuestion()">Дальше →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ИТОГИ -->
+    <section id="screen-summary" class="notebook hidden">
+      <div class="summary-box">
+        <div style="font-size:52px; margin-bottom:6px;" id="sum-emoji">🏆</div>
+        <h1 id="sum-title">Отличная работа!</h1>
+        <p class="lead" id="sum-sub"></p>
+        <div class="summary-stats">
+          <div class="sum-card"><div class="sum-label">Точность</div><div class="sum-val" style="color:var(--green-dark)" id="sum-acc">100%</div></div>
+          <div class="sum-card"><div class="sum-label">Опыт</div><div class="sum-val" style="color:var(--amber)" id="sum-xp">+50</div></div>
+          <div class="sum-card"><div class="sum-label">Монеты</div><div class="sum-val" style="color:#ca8a04" id="sum-coins">+20</div></div>
+        </div>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="restartRound()">🔄 Сыграть ещё раз</button>
+          <button class="btn btn-light" onclick="showHome()">🏠 В меню</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- МОДАЛКА: ПЛАГИНЫ -->
+  <div id="modal-plugins" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-plugins')">
+    <div class="modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+        <h1 style="font-size:20px; margin:0;">🧩 Плагины и расширения</h1>
+        <button class="btn btn-light btn-sm" onclick="closeModal('modal-plugins')">Закрыть ✕</button>
+      </div>
+      <h2>Встроенные плагины</h2>
+      <div id="builtin-plugins-list"></div>
+
+      <h2 style="margin-top:16px;">Добавить свой плагин (JSON)</h2>
+      <textarea id="plugin-json-input" class="json-area" placeholder='{"name":"Мой пак","subject":"rus","questions":[...]}'></textarea>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="installCustomPlugin()">➕ Загрузить плагин</button>
+        <button class="btn btn-light btn-sm" onclick="fillPluginExample()">📋 Пример JSON</button>
+      </div>
+      <div id="plugin-msg" class="feedback-box hidden"></div>
+
+      <h2 style="margin-top:16px;">Подключённые плагины</h2>
+      <div id="custom-plugins-list"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА: ОТЧЁТ УЧИТЕЛЮ -->
+  <div id="modal-teacher" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-teacher')">
+    <div class="modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <h1 style="font-size:20px; margin:0;">📊 Отчёт для учителя</h1>
+        <button class="btn btn-light btn-sm" onclick="closeModal('modal-teacher')">Закрыть ✕</button>
+      </div>
+      <div class="summary-stats" style="max-width:none; margin:10px 0 14px;">
+        <div class="sum-card"><div class="sum-label">Решено всего</div><div class="sum-val" id="tr-total">0</div></div>
+        <div class="sum-card"><div class="sum-label">Точность</div><div class="sum-val" style="color:var(--green-dark)" id="tr-acc">0%</div></div>
+        <div class="sum-card"><div class="sum-label">Лучший стрик</div><div class="sum-val" style="color:var(--amber)" id="tr-best">0</div></div>
+      </div>
+      <table class="teacher-table">
+        <thead>
+          <tr><th>Предмет / Тема</th><th>Решено</th><th>Верно</th><th>Точность</th></tr>
+        </thead>
+        <tbody id="tr-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА: ПОДДЕРЖАТЬ АВТОРА -->
+  <div id="modal-support" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-support')">
+    <div class="modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+        <h1 style="font-size:20px; margin:0;">💖 Поддержать автора</h1>
+        <button class="btn btn-light btn-sm" onclick="closeModal('modal-support')">Закрыть ✕</button>
+      </div>
+      <p class="lead" style="margin-bottom:14px;">Спасибо, что играешь и учишься в «Школьной Арене»! Вот где можно найти автора и школу:</p>
+
+      <div class="plugin-card">
+        <div>
+          <div class="card-title">💬 Discord-связь</div>
+          <div class="card-desc">Ник: <b style="color:var(--ink);">applecool (1x1x1x1)</b> (без ссылки)</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="copyAuthorNick('applecool (1x1x1x1)', this)">Копировать</button>
+      </div>
+
+      <div class="plugin-card">
+        <div>
+          <div class="card-title">✈️ Telegram-связь</div>
+          <div class="card-desc">Ник: <b style="color:var(--ink);">Best_CandyCat</b> (без ссылки)</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="copyAuthorNick('Best_CandyCat', this)">Копировать</button>
+      </div>
+
+      <div class="plugin-card">
+        <div>
+          <div class="card-title">🏫 MAX-канал школы автора</div>
+          <div class="card-desc">Канал 24 школы р.п. Чунский официальный</div>
+        </div>
+        <a class="btn btn-success btn-sm" style="text-decoration:none;" href="https://max.ru/id3844005681_gos" target="_blank" rel="noopener noreferrer">Открыть ↗</a>
+      </div>
+
+      <div class="plugin-card">
+        <div>
+          <div class="card-title">▶️ YouTube-канал</div>
+          <div class="card-desc">@Mrnoob56kNoobik</div>
+        </div>
+        <a class="btn btn-warning btn-sm" style="text-decoration:none;" href="https://www.youtube.com/@Mrnoob56kNoobik" target="_blank" rel="noopener noreferrer">Открыть ↗</a>
+      </div>
+
+      <div style="margin-top:14px; padding:12px; border:2px dashed var(--border); border-radius:14px; text-align:center; font-family:var(--font-mono); font-size:12.5px; font-weight:800; color:var(--ink-muted);">
+        [ОСТАЛЬНОЕ ПОЯВИТСЯ ПОЗЖЕ]
+      </div>
+      <div id="support-copy-msg" class="feedback-box ok hidden" style="margin-top:10px; padding:8px 12px; font-size:13px;">Скопировано!</div>
+    </div>
+  </div>
+
+  <footer>Школьная Арена — автономный тренажёр. Прогресс и плагины сохраняются в браузере (localStorage).</footer>
+
+  <script>
+    /* =====================================================================
+       1. ЗВУКОВЫЕ ЭФФЕКТЫ (Web Audio API)
+       ===================================================================== */
+    var audioCtx = null;
+    var soundOn = true;
+
+    function playSound(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        var now = audioCtx.currentTime;
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now); osc.stop(now + 0.06);
+        } else if (type === 'step') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(660, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now); osc.stop(now + 0.12);
+        } else if (type === 'borrow') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.linearRampToValueAtTime(760, now + 0.14);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.start(now); osc.stop(now + 0.16);
+        } else if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523, now);
+          osc.frequency.setValueAtTime(659, now + 0.08);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.28);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(150, now + 0.2);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.22);
+        } else if (type === 'win') {
+          var notes = [523, 659, 784, 1046];
+          for (var i = 0; i < notes.length; i++) {
+            var o = audioCtx.createOscillator();
+            var g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(notes[i], now + i * 0.09);
+            g.gain.setValueAtTime(0.09, now + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.35);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('btn-sound').textContent = soundOn ? '🔊' : '🔇';
+      if (soundOn) playSound('click');
+    }
+
+    /* =====================================================================
+       2. ДАННЫЕ: СТРАНЫ, ПРЕДМЕТЫ, РАНГИ, ВОПРОСЫ
+       ===================================================================== */
+    var COUNTRIES = [
+      { id: 'ru', flag: '🇷🇺', name: 'РФ (Россия)', desc: 'Классические столбики и уголок',
+        grades: {
+          1: 'Счёт до 20, сложение и вычитание без перехода, простые задачи.',
+          2: 'Числа до 100, таблица умножения, периметр, уравнения.',
+          3: 'Столбики в пределах 1000, внетабличное умножение, доли.',
+          4: 'Многозначные числа, займы у нулей, умножение на двузначное, уголок.',
+          5: 'Дроби, проценты, десятичные числа, сложные уравнения.',
+          6: 'Пропорции, отрицательные числа, делимость.'
+        }
+      },
+      { id: 'us', flag: '🇺🇸', name: 'США (Common Core)', desc: 'Place value и area model',
+        grades: {
+          1: 'Number bonds (состав числа) и счёт в пределах 20.',
+          2: 'Place value (сотни/десятки/единицы) и перегруппировка.',
+          3: 'Умножение, деление, первые дроби на числовой прямой.',
+          4: 'Многоразрядное умножение, деление с остатком, площадь.',
+          5: 'Дроби с разными знаменателями и десятичные дроби.',
+          6: 'Ratios (отношения), проценты и основы алгебры.'
+        }
+      },
+      { id: 'kz', flag: '🇰🇿', name: 'Казахстан (KZ)', desc: 'Многозначные числа и S=v·t',
+        grades: {
+          1: 'Счёт до 20 и 100, величины (см, дм, кг).',
+          2: 'Письменное сложение/вычитание, таблица умножения.',
+          3: 'Умножение и деление трёхзначных чисел, уравнения.',
+          4: 'Задачи на движение (S=v·t), деление уголком на двузначное.',
+          5: 'Обыкновенные и десятичные дроби, проценты.',
+          6: 'Рациональные числа, пропорции, масштаб.'
+        }
+      },
+      { id: 'fi', flag: '🇫🇮', name: 'Финляндия (FI)', desc: 'Устный счёт и логика',
+        grades: {
+          1: 'Игровой счёт и логические последовательности.',
+          2: 'Гибкий устный счёт в пределах 100.',
+          3: 'Таблица умножения, устное деление, оценка ответа.',
+          4: 'Ментальная арифметика, дроби в жизни, геометрия.',
+          5: 'Проценты в реальных задачах и десятичные числа.',
+          6: 'Паттерны, пропорции и критическое мышление.'
+        }
+      }
+    ];
+
+    var SUBJECTS = [
+      { id: 'math', icon: '📐', name: 'Математика' },
+      { id: 'rus', icon: '📖', name: 'Русский язык' },
+      { id: 'eng', icon: '🇬🇧', name: 'Английский' },
+      { id: 'it', icon: '💻', name: 'Информатика' },
+      { id: 'world', icon: '🌍', name: 'Окружающий мир' },
+      { id: 'history', icon: '📜', name: 'История' }
+    ];
+
+    var RANKS = [
+      { name: 'Новичок', min: 0 },
+      { name: 'Ученик', min: 100 },
+      { name: 'Мастер Уголка', min: 250 },
+      { name: 'Знаток Наук', min: 500 },
+      { name: 'Академик Арены', min: 900 }
+    ];
+
+    var TOPIC_LABELS = {
+      col_sub: 'Вычитание с нулями',
+      col_add: 'Сложение в столбик',
+      col_mul: 'Умножение в столбик',
+      col_div: 'Деление уголком',
+      simple: 'Простые примеры',
+      fractions: 'Дроби',
+      equations: 'Уравнения',
+      geometry: 'Геометрия',
+      word: 'Текстовые задачи',
+      olympiad: 'Олимпиадные задачи',
+      rus: 'Русский язык',
+      eng: 'Английский язык',
+      world: 'Окружающий мир',
+      history: 'История',
+      it: 'Информатика',
+      it_python: 'Информатика: Python',
+      it_js: 'Информатика: JavaScript',
+      it_html: 'Информатика: HTML & CSS',
+      it_lua: 'Информатика: Lua / Luau',
+      it_logic: 'Информатика: Логика'
+    };
+
+    var QUIZ_BANK = {
+      rus: [
+        { q: 'Какая буква пропущена в слове «ж_раф»?', opts: ['и', 'ы', 'е', 'о'], a: 'и', hint: 'ЖИ–ШИ пиши с буквой И.' },
+        { q: 'Какая буква пропущена в слове «ч_шка»?', opts: ['а', 'я', 'о', 'у'], a: 'а', hint: 'ЧА–ЩА пиши с буквой А.' },
+        { q: 'Какая буква пропущена в слове «ч_до»?', opts: ['у', 'ю', 'о', 'а'], a: 'у', hint: 'ЧУ–ЩУ пиши с буквой У.' },
+        { q: 'Проверочное слово к «л_сной»:', opts: ['лес', 'лиса', 'леска', 'лесной'], a: 'лес', hint: 'Нужно поставить гласную под ударение.' },
+        { q: 'Какая согласная пропущена в слове «ду_»?', opts: ['б', 'п', 'в', 'ф'], a: 'б', hint: 'Проверочное слово — «дубы».' },
+        { q: 'Какая часть речи слово «быстро»?', opts: ['Наречие', 'Глагол', 'Прилагательное', 'Существительное'], a: 'Наречие', hint: 'Отвечает на вопрос «как?».' },
+        { q: 'В каком слове ударение на последний слог?', opts: ['звонИт', 'тОрты', 'бАнты', 'шАрфы'], a: 'звонИт', hint: 'Норма: он звонИт.' },
+        { q: 'Сколько падежей в русском языке?', opts: ['6', '5', '7', '4'], a: '6', hint: 'И.п., Р.п., Д.п., В.п., Т.п., П.п.' }
+      ],
+      eng: [
+        { q: 'Как переводится слово «library»?', opts: ['библиотека', 'книга', 'школа', 'тетрадь'], a: 'библиотека', hint: 'Место, где много книг.' },
+        { q: 'Выбери артикль: «___ apple»', opts: ['an', 'a', 'the', '—'], a: 'an', hint: 'Перед гласным звуком пишем «an».' },
+        { q: 'Выбери глагол: «She ___ a student.»', opts: ['is', 'am', 'are', 'be'], a: 'is', hint: 'С he, she, it всегда используется «is».' },
+        { q: 'Множественное число слова «child»:', opts: ['children', 'childs', 'childes', 'childrens'], a: 'children', hint: 'Это слово-исключение.' },
+        { q: 'Как будет по-английски «среда»?', opts: ['Wednesday', 'Tuesday', 'Thursday', 'Monday'], a: 'Wednesday', hint: 'Monday, Tuesday, Wednesday.' },
+        { q: 'Переведи глагол «to read»:', opts: ['читать', 'писать', 'бегать', 'говорить'], a: 'читать', hint: 'Писать — write, читать — read.' },
+        { q: 'Выбери предлог: «___ Monday»', opts: ['on', 'in', 'at', 'to'], a: 'on', hint: 'С днями недели используется «on».' }
+      ],
+      world: [
+        { q: 'Какая планета ближе всего к Солнцу?', opts: ['Меркурий', 'Венера', 'Марс', 'Земля'], a: 'Меркурий', hint: 'Порядок: Меркурий, Венера, Земля...' },
+        { q: 'Какой океан самый большой?', opts: ['Тихий', 'Атлантический', 'Индийский', 'Северный Ледовитый'], a: 'Тихий', hint: 'Он занимает почти треть планеты.' },
+        { q: 'Какой орган перекачивает кровь?', opts: ['Сердце', 'Лёгкие', 'Печень', 'Желудок'], a: 'Сердце', hint: 'Работает без остановки всю жизнь.' },
+        { q: 'При какой температуре замерзает вода?', opts: ['0 °C', '10 °C', '-10 °C', '100 °C'], a: '0 °C', hint: 'При 100 °C кипит, при 0 °C замерзает.' }
+      ],
+      history: [
+        { q: 'В каком году Юрий Гагарин полетел в космос?', opts: ['1961', '1945', '1957', '1970'], a: '1961', hint: '12 апреля 1961 года.' },
+        { q: 'Кто считается основателем Москвы?', opts: ['Юрий Долгорукий', 'Пётр I', 'Иван Грозный', 'Александр Невский'], a: 'Юрий Долгорукий', hint: 'Памятник на коне в центре Москвы.' },
+        { q: 'Кто изобрёл книгопечатание в Европе?', opts: ['Иоганн Гутенберг', 'Леонардо да Винчи', 'Галилей', 'Ньютон'], a: 'Иоганн Гутенберг', hint: 'XV век, Германия.' }
+      ]
+    };
+
+    var EXTRA_LANG_BANK = {
+      rus: [
+        { q: 'В каком слове пишется «пре-» (значение «очень»)?', opts: ['пр_мудрый', 'пр_ехать', 'пр_клеить', 'пр_бежать'], a: 'пр_мудрый', hint: 'Премудрый = очень мудрый.' },
+        { q: 'Слово с непроизносимой согласной «т»:', opts: ['лес_ница', 'вкус_ный', 'чудес_ный', 'опас_ный'], a: 'лес_ница', hint: 'В слове «лестница» пишется «т».' }
+      ],
+      eng: [
+        { q: 'Третья форма глагола «go»:', opts: ['gone', 'went', 'goed', 'going'], a: 'gone', hint: 'go – went – gone.' },
+        { q: 'Как сказать «У меня есть идея»?', opts: ['I have an idea', 'I has a idea', 'I am idea', 'Me have idea'], a: 'I have an idea', hint: 'С I используется have, перед гласной — an.' }
+      ]
+    };
+
+    var OLYMPIAD_BANK = [
+      { q: 'У палки 2 конца. Если отпилить один, сколько концов останется?', opts: ['2', '1', '3', '4'], a: '2', hint: 'На месте распила появится новый конец!' },
+      { q: 'Кирпич весит 1 кг и ещё полкирпича. Сколько весит кирпич?', opts: ['2 кг', '1.5 кг', '1 кг', '3 кг'], a: '2 кг', hint: 'Полкирпича весит 1 кг.' },
+      { q: 'Какое число пропущено: 2, 4, 8, 16, ___?', opts: ['32', '24', '20', '30'], a: '32', hint: 'Умножаем каждое число на 2.' }
+    ];
+
+    var CODE_LANG_META = {
+      it_python: { icon: '🐍', name: 'Python', file: 'main.py', desc: 'print, переменные, if/else, циклы, списки' },
+      it_js: { icon: '⚡', name: 'JavaScript', file: 'app.js', desc: 'console.log, let/const, функции, массивы' },
+      it_html: { icon: '🌐', name: 'HTML & CSS', file: 'index.html', desc: 'теги, атрибуты, стили, классы' },
+      it_lua: { icon: '🎮', name: 'Lua / Luau', file: 'script.lua', desc: 'local, print, if..then..end (Roblox)' },
+      it_logic: { icon: '🧠', name: 'Логика и железо', file: 'logic.txt', desc: 'двоичная система, AND/OR/NOT, баги' }
+    };
+
+    var IT_CODE_BANK = {
+      it_python: [
+        { q: 'Что выведет эта программа на Python?', code: '<span class="tok-kw">print</span>(<span class="tok-num">2</span> + <span class="tok-num">3</span> * <span class="tok-num">4</span>)', opts: ['14', '20', '24', '9'], a: '14', hint: 'Умножение выполняется раньше сложения.', explain: '3 * 4 = 12, затем 2 + 12 = 14.' },
+        { q: 'Чему будет равно x?', code: 'x = <span class="tok-num">5</span>\nx = x + <span class="tok-num">3</span>\n<span class="tok-fn">print</span>(x)', opts: ['8', '5', '3', '53'], a: '8', hint: 'К старому значению x прибавляют 3.', explain: '5 + 3 = 8.' },
+        { q: 'Что напечатает условие?', code: 'score = <span class="tok-num">4</span>\n<span class="tok-kw">if</span> score &gt;= <span class="tok-num">5</span>:\n    <span class="tok-fn">print</span>(<span class="tok-str">"Отлично"</span>)\n<span class="tok-kw">else</span>:\n    <span class="tok-fn">print</span>(<span class="tok-str">"Старайся"</span>)', opts: ['Старайся', 'Отлично', '5', 'Ошибка'], a: 'Старайся', hint: '4 меньше 5.', explain: 'Условие ложно, поэтому сработает else.' },
+        { q: 'Что выведет nums[1]?', code: 'nums = [<span class="tok-num">10</span>, <span class="tok-num">20</span>, <span class="tok-num">30</span>]\n<span class="tok-fn">print</span>(nums[<span class="tok-num">1</span>])', opts: ['20', '10', '30', '1'], a: '20', hint: 'Нумерация списков начинается с 0.', explain: 'nums[0]=10, nums[1]=20.' },
+        { q: 'Сколько раз выведется «Привет»?', code: '<span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">3</span>):\n    <span class="tok-fn">print</span>(<span class="tok-str">"Привет"</span>)', opts: ['3', '2', '4', '1'], a: '3', hint: 'range(3) даёт 0, 1, 2.', explain: 'Цикл выполнится ровно 3 раза.' }
+      ],
+      it_js: [
+        { q: 'Что выведет console.log?', code: '<span class="tok-kw">let</span> a = <span class="tok-num">10</span>;\n<span class="tok-kw">let</span> b = <span class="tok-num">4</span>;\n<span class="tok-fn">console.log</span>(a - b);', opts: ['6', '14', '40', '104'], a: '6', hint: 'Обычное вычитание.', explain: '10 - 4 = 6.' },
+        { q: 'Какая строка получится?', code: '<span class="tok-kw">console.log</span>(<span class="tok-str">"5"</span> + <span class="tok-num">2</span>);', opts: ['"52"', '7', 'Ошибка', '5'], a: '"52"', hint: 'Строка + число склеиваются.', explain: 'Получается строка "52".' },
+        { q: 'Чему равно fruits.length?', code: '<span class="tok-kw">const</span> fruits = [<span class="tok-str">"A"</span>, <span class="tok-str">"B"</span>, <span class="tok-str">"C"</span>];\n<span class="tok-fn">console.log</span>(fruits.length);', opts: ['3', '2', '4', '0'], a: '3', hint: 'Длина массива.', explain: 'В массиве 3 элемента.' },
+        { q: 'Что вернёт add(3, 7)?', code: '<span class="tok-kw">function</span> <span class="tok-fn">add</span>(x, y) {\n  <span class="tok-kw">return</span> x + y;\n}\n<span class="tok-fn">console.log</span>(<span class="tok-fn">add</span>(<span class="tok-num">3</span>, <span class="tok-num">7</span>));', opts: ['10', '37', '21', '4'], a: '10', hint: 'Функция складывает x и y.', explain: '3 + 7 = 10.' }
+      ],
+      it_html: [
+        { q: 'Какой тег создаёт главный заголовок?', code: '&lt;<span class="tok-tag">???</span>&gt;Привет&lt;/<span class="tok-tag">???</span>&gt;', opts: ['h1', 'p', 'div', 'button'], a: 'h1', hint: 'Heading 1.', explain: '&lt;h1&gt; — главный заголовок.' },
+        { q: 'Какое CSS-свойство меняет цвет текста?', code: '<span class="tok-tag">p</span> { <span class="tok-attr">???</span>: <span class="tok-str">blue</span>; }', opts: ['color', 'background', 'margin', 'display'], a: 'color', hint: 'background — фон, текст — color.', explain: 'Свойство color задаёт цвет текста.' },
+        { q: 'Какой атрибут указывает путь к картинке?', code: '&lt;<span class="tok-tag">img</span> <span class="tok-attr">???</span>=<span class="tok-str">"cat.png"</span>&gt;', opts: ['src', 'href', 'link', 'class'], a: 'src', hint: 'От слова source.', explain: 'src задаёт источник картинки.' }
+      ],
+      it_lua: [
+        { q: 'Слово для локальной переменной в Lua/Luau:', code: '<span class="tok-kw">???</span> speed = <span class="tok-num">16</span>', opts: ['local', 'let', 'var', 'def'], a: 'local', hint: 'Используется в Roblox Studio.', explain: 'local объявляет локальную переменную.' },
+        { q: 'Чем закрывается блок if ... then?', code: '<span class="tok-kw">if</span> hp == <span class="tok-num">0</span> <span class="tok-kw">then</span>\n  <span class="tok-fn">print</span>(<span class="tok-str">"Game Over"</span>)\n<span class="tok-kw">???</span>', opts: ['end', '}', 'stop', 'done'], a: 'end', hint: 'Английское слово «конец».', explain: 'В Lua блоки завершаются словом end.' },
+        { q: 'С какого индекса начинаются таблицы в Lua?', code: '<span class="tok-kw">local</span> t = {<span class="tok-str">"Меч"</span>, <span class="tok-str">"Щит"</span>}\n<span class="tok-fn">print</span>(t[<span class="tok-num">1</span>])', opts: ['1 (Меч)', '0 (Меч)', '1 (Щит)', 'Ошибка'], a: '1 (Меч)', hint: 'В Lua счёт идёт с единицы!', explain: 't[1] — это первый элемент ("Меч").' }
+      ],
+      it_logic: [
+        { q: 'Чему равно 101₂ в десятичной системе?', code: '<span class="tok-num">1</span>*4 + <span class="tok-num">0</span>*2 + <span class="tok-num">1</span>*1 = ?', opts: ['5', '3', '6', '7'], a: '5', hint: 'Сложи степени двойки.', explain: '4 + 0 + 1 = 5.' },
+        { q: 'Что вернёт true AND false?', code: '<span class="tok-num">true</span> <span class="tok-kw">AND</span> <span class="tok-num">false</span>', opts: ['false', 'true', '0', 'Ошибка'], a: 'false', hint: 'AND истинно, только если ОБА истинны.', explain: 'Второе значение false, итог — false.' },
+        { q: 'Сколько бит в 1 байте?', code: '<span class="tok-num">1</span> byte = ? bits', opts: ['8', '4', '10', '16'], a: '8', hint: 'Стандартная единица информации.', explain: 'В 1 байте ровно 8 бит.' }
+      ]
+    };
+
+    var BUILTIN_PLUGINS = [
+      { id: 'blitz', name: '⏱ Блиц-таймер', desc: 'Режим на скорость (60 сек на раунд) и +15 XP за верный ответ.' },
+      { id: 'olympiad', name: '🧠 Олимпиадные задачи', desc: 'Добавляет раздел логических задач в Математику.' },
+      { id: 'extralang', name: '📚 Расширенный Русский и Английский', desc: 'Добавляет дополнительные сложные вопросы по языкам.' },
+      { id: 'dark', name: '🌙 Ночная тетрадь', desc: 'Тёмная тема оформления.' }
+    ];
+
+    /* =====================================================================
+       3. ПРОФИЛЬ И СОСТОЯНИЕ ИГРЫ
+       ===================================================================== */
+    var profile = {
+      xp: 0, coins: 0, streak: 0, maxStreak: 0,
+      topicStats: {},
+      plugins: { blitz: false, olympiad: true, extralang: false, dark: false },
+      customPlugins: []
+    };
+    var timerInterval = null;
+    var timeLeft = 60;
+    var state = {
+      countryId: 'ru',
+      grade: 4,
+      difficulty: 'normal',
+      subject: 'math',
+      topic: 'col_sub',
+      questions: [],
+      qIndex: 0,
+      correctCount: 0,
+      earnedXp: 0,
+      earnedCoins: 0,
+      answered: false,
+      stepState: null
+    };
+
+    function loadProfile() {
+      try {
+        var raw = localStorage.getItem('school_arena_clean_v1');
+        if (raw) {
+          var p = JSON.parse(raw);
+          profile.xp = Number(p.xp) || 0;
+          profile.coins = Number(p.coins) || 0;
+          profile.streak = Number(p.streak) || 0;
+          profile.maxStreak = Number(p.maxStreak) || 0;
+          profile.topicStats = p.topicStats || {};
+          if (p.plugins) {
+            for (var k in p.plugins) profile.plugins[k] = p.plugins[k];
+          }
+          if (Array.isArray(p.customPlugins)) profile.customPlugins = p.customPlugins;
+        }
+      } catch (e) {}
+      applyDarkTheme();
+      updateStatsUI();
+    }
+
+    function saveProfile() {
+      try { localStorage.setItem('school_arena_clean_v1', JSON.stringify(profile)); } catch (e) {}
+      updateStatsUI();
+    }
+
+    function applyDarkTheme() {
+      document.body.classList.toggle('dark-theme', !!profile.plugins.dark);
+    }
+
+    function updateStatsUI() {
+      var cur = RANKS[0];
+      for (var i = 0; i < RANKS.length; i++) {
+        if (profile.xp >= RANKS[i].min) cur = RANKS[i];
+      }
+      document.getElementById('stat-rank').textContent = cur.name;
+      document.getElementById('stat-xp').textContent = profile.xp;
+      document.getElementById('stat-coins').textContent = profile.coins;
+      document.getElementById('stat-streak').textContent = profile.streak;
+    }
+
+    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function shuffle(arr) { return arr.slice().sort(function () { return Math.random() - 0.5; }); }
+
+    /* =====================================================================
+       4. НАВИГАЦИЯ И МЕНЮ
+       ===================================================================== */
+    function showScreen(id) {
+      stopTimer();
+      var list = ['screen-menu', 'screen-game', 'screen-summary'];
+      for (var i = 0; i < list.length; i++) {
+        document.getElementById(list[i]).classList.add('hidden');
+      }
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function showHome() {
+      playSound('click');
+      renderMenuSubjectContent();
+      showScreen('screen-menu');
+    }
+
+    function closeModal(id) {
+      playSound('click');
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function renderSubjectsTabs() {
+      var html = '';
+      for (var i = 0; i < SUBJECTS.length; i++) {
+        var s = SUBJECTS[i];
+        var active = state.subject === s.id ? ' active' : '';
+        html += '<button class="subj-tab' + active + '" onclick="selectSubject(\'' + s.id + '\')">' +
+          '<span>' + s.icon + '</span><span>' + s.name + '</span></button>';
+      }
+      document.getElementById('subjects-tabs').innerHTML = html;
+    }
+
+    function selectSubject(id) {
+      playSound('click');
+      state.subject = id;
+      renderSubjectsTabs();
+      renderMenuSubjectContent();
+      showScreen('screen-menu');
+    }
+
+    function renderCountries() {
+      var html = '';
+      for (var i = 0; i < COUNTRIES.length; i++) {
+        var c = COUNTRIES[i];
+        var active = c.id === state.countryId ? ' active' : '';
+        html += '<button class="card' + active + '" onclick="selectCountry(\'' + c.id + '\')">' +
+          '<div class="card-title"><span style="font-size:18px">' + c.flag + '</span> ' + c.name + '</div>' +
+          '<div class="card-desc">' + c.desc + '</div></button>';
+      }
+      document.getElementById('country-grid').innerHTML = html;
+    }
+
+    function selectCountry(id) {
+      playSound('click');
+      state.countryId = id;
+      renderCountries();
+      renderGrades();
+    }
+
+    function renderGrades() {
+      var html = '';
+      for (var g = 1; g <= 6; g++) {
+        var active = g === state.grade ? ' active' : '';
+        html += '<button class="grade-btn' + active + '" onclick="selectGrade(' + g + ')">' + g + ' класс</button>';
+      }
+      document.getElementById('grade-grid').innerHTML = html;
+      var c = findCountry(state.countryId);
+      document.getElementById('curriculum-note').textContent = '📚 ' + c.flag + ' ' + c.name + ', ' + state.grade + ' класс: ' + c.grades[state.grade];
+    }
+
+    function selectGrade(g) {
+      playSound('click');
+      state.grade = g;
+      renderGrades();
+    }
+
+    function selectDifficulty(d) {
+      playSound('click');
+      state.difficulty = d;
+      renderMenuSubjectContent();
+    }
+
+    function findCountry(id) {
+      for (var i = 0; i < COUNTRIES.length; i++) if (COUNTRIES[i].id === id) return COUNTRIES[i];
+      return COUNTRIES[0];
+    }
+
+    function findSubject(id) {
+      for (var i = 0; i < SUBJECTS.length; i++) if (SUBJECTS[i].id === id) return SUBJECTS[i];
+      return SUBJECTS[0];
+    }
+
+    function renderMenuSubjectContent() {
+      var box = document.getElementById('menu-subject-content');
+      if (state.subject === 'math') {
+        var dEasy = state.difficulty === 'easy' ? ' active' : '';
+        var dNorm = state.difficulty === 'normal' ? ' active' : '';
+        var dHard = state.difficulty === 'hard' ? ' active' : '';
+        var html = '<div class="section-box">' +
+          '<div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">' +
+          '<h2 style="margin:0;">3. Математика — пошаговые столбики</h2>' +
+          '<div class="diff-pills">' +
+          '<button class="diff-btn' + dEasy + '" onclick="selectDifficulty(\'easy\')">Лёгкий</button>' +
+          '<button class="diff-btn' + dNorm + '" onclick="selectDifficulty(\'normal\')">Обычный</button>' +
+          '<button class="diff-btn' + dHard + '" onclick="selectDifficulty(\'hard\')">Сложный</button>' +
+          '</div></div>' +
+          '<div class="grid-4">' +
+          '<button class="card" onclick="startTopic(\'col_sub\')"><div class="card-title">➖ Вычитание с нулями</div><div class="card-desc">Справа налево с займом десятка и девятками над нулями.</div></button>' +
+          '<button class="card" onclick="startTopic(\'col_add\')"><div class="card-title">➕ Сложение в столбик</div><div class="card-desc">По разрядам с переносом единицы в уме.</div></button>' +
+          '<button class="card" onclick="startTopic(\'col_mul\')"><div class="card-title">✖️ Умножение в столбик</div><div class="card-desc">Со сдвигом строки на десятках и сложением.</div></button>' +
+          '<button class="card" onclick="startTopic(\'col_div\')"><div class="card-title">➗ Деление уголком</div><div class="card-desc">Классический уголок с ловушкой нуля в ответе!</div></button>' +
+          '</div></div>' +
+          '<div class="section-box"><h2>4. Математика — дополнительные разделы</h2><div class="grid-3">' +
+          '<button class="card" onclick="startTopic(\'simple\')"><div class="card-title">⚡ Простые примеры</div><div class="card-desc">Устный счёт и таблица умножения.</div></button>' +
+          '<button class="card" onclick="startTopic(\'fractions\')"><div class="card-title">🍕 Дроби</div><div class="card-desc">Сложение, сравнение и доля от числа.</div></button>' +
+          '<button class="card" onclick="startTopic(\'equations\')"><div class="card-title">🧩 Уравнения</div><div class="card-desc">Поиск неизвестного x.</div></button>' +
+          '<button class="card" onclick="startTopic(\'geometry\')"><div class="card-title">📏 Геометрия</div><div class="card-desc">Площадь и периметр на сетке из клеток.</div></button>' +
+          '<button class="card" onclick="startTopic(\'word\')"><div class="card-title">🚌 Текстовые задачи</div><div class="card-desc">Движение, стоимость и части.</div></button>';
+        if (profile.plugins.olympiad) {
+          html += '<button class="card" onclick="startTopic(\'olympiad\')"><div class="card-title">🧠 Олимпиадные задачи</div><div class="card-desc">Логические задачи (из плагина).</div></button>';
+        }
+        html += '</div></div>';
+        box.innerHTML = html;
+      } else if (state.subject === 'it') {
+        var keys = ['it_python', 'it_js', 'it_html', 'it_lua', 'it_logic'];
+        var cards = '';
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i];
+          var m = CODE_LANG_META[k];
+          cards += '<button class="card" onclick="startTopic(\'' + k + '\')">' +
+            '<div class="card-title">' + m.icon + ' ' + m.name + '</div>' +
+            '<div class="card-desc">' + m.desc + '</div></button>';
+        }
+        box.innerHTML = '<div class="section-box"><h2>3. Информатика — языки программирования и логика</h2><div class="grid-3">' + cards + '</div></div>';
+      } else {
+        var s = findSubject(state.subject);
+        var listLen = (QUIZ_BANK[state.subject] || []).length;
+        if (profile.plugins.extralang && EXTRA_LANG_BANK[state.subject]) listLen += EXTRA_LANG_BANK[state.subject].length;
+        for (var j = 0; j < profile.customPlugins.length; j++) {
+          if (profile.customPlugins[j].subject === state.subject) listLen += profile.customPlugins[j].questions.length;
+        }
+        box.innerHTML = '<div class="section-box" style="text-align:center; padding:18px 0;">' +
+          '<div style="font-size:44px; margin-bottom:8px;">' + s.icon + '</div>' +
+          '<h1 style="font-size:24px;">' + s.name + '</h1>' +
+          '<p class="lead" style="max-width:460px; margin:0 auto 16px;">В банке вопросов: <b>' + listLen + '</b>. В раунде 5 случайных вопросов с подсказками.</p>' +
+          '<button class="btn btn-primary" onclick="startTopic(\'quiz\')">Начать урок: ' + s.name + ' →</button>' +
+          '</div>';
+      }
+    }
+
+    function stopTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      var tp = document.getElementById('timer-pill');
+      if (tp) tp.classList.add('hidden');
+    }
+
+    function startBlitzTimer() {
+      stopTimer();
+      if (!profile.plugins.blitz) return;
+      timeLeft = 60;
+      document.getElementById('timer-pill').classList.remove('hidden');
+      document.getElementById('timer-sec').textContent = timeLeft;
+      timerInterval = setInterval(function () {
+        timeLeft -= 1;
+        document.getElementById('timer-sec').textContent = timeLeft;
+        if (timeLeft <= 0) { stopTimer(); showSummary(); }
+      }, 1000);
+    }
+
+    /* =====================================================================
+       5. ГЕНЕРАЦИЯ ЗАДАНИЙ
+       ===================================================================== */
+    function startTopic(topic) {
+      playSound('click');
+      state.topic = topic;
+      state.qIndex = 0;
+      state.correctCount = 0;
+      state.earnedXp = 0;
+      state.earnedCoins = 0;
+      state.answered = false;
+      state.questions = [];
+
+      var count = topic.indexOf('col_') === 0 ? 3 : 5;
+      if (topic === 'quiz') {
+        var list = (QUIZ_BANK[state.subject] || []).slice();
+        if (profile.plugins.extralang && EXTRA_LANG_BANK[state.subject]) list = list.concat(EXTRA_LANG_BANK[state.subject]);
+        for (var i = 0; i < profile.customPlugins.length; i++) {
+          if (profile.customPlugins[i].subject === state.subject) list = list.concat(profile.customPlugins[i].questions);
+        }
+        var picked = shuffle(list).slice(0, Math.min(5, list.length));
+        for (var j = 0; j < picked.length; j++) {
+          var it = picked[j];
+          state.questions.push({ kind: 'quiz', q: it.q, opts: shuffle(it.opts), ans: it.a, hint: it.hint || 'Вспомни правило.', explain: it.explain || '' });
+        }
+      } else if (IT_CODE_BANK[topic]) {
+        var meta = CODE_LANG_META[topic];
+        var arr = shuffle(IT_CODE_BANK[topic]).slice(0, 5);
+        for (var m = 0; m < arr.length; m++) {
+          var qObj = arr[m];
+          state.questions.push({
+            kind: 'quiz', q: qObj.q, code: qObj.code,
+            codeTitle: meta.icon + ' ' + meta.name + ' • ' + meta.file,
+            opts: shuffle(qObj.opts), ans: qObj.a, hint: qObj.hint, explain: qObj.explain || ''
+          });
+        }
+      } else if (topic === 'olympiad') {
+        var ol = shuffle(OLYMPIAD_BANK);
+        for (var n = 0; n < ol.length; n++) {
+          state.questions.push({ kind: 'quiz', q: ol[n].q, opts: shuffle(ol[n].opts), ans: ol[n].a, hint: ol[n].hint, explain: '' });
+        }
+      } else {
+        for (var r = 0; r < count; r++) state.questions.push(genMathQuestion(topic, state.grade));
+      }
+
+      var c = findCountry(state.countryId);
+      var s = findSubject(state.subject);
+      document.getElementById('game-badge').textContent = c.flag + ' ' + c.name + ' • ' + state.grade + ' кл. • ' + s.name;
+      document.getElementById('q-total').textContent = state.questions.length;
+      showScreen('screen-game');
+      startBlitzTimer();
+      renderCurrentQuestion();
+    }
+
+    function restartRound() { startTopic(state.topic); }
+
+    function genMathQuestion(topic, grade) {
+      var g = grade;
+      if (state.difficulty === 'easy') g = Math.max(1, grade - 1);
+      if (state.difficulty === 'hard') g = Math.min(6, grade + 1);
+
+      if (topic === 'col_sub') {
+        var a, b;
+        if (g <= 2) { a = randInt(4, 9) * 10; b = randInt(13, a - 12); }
+        else if (g === 3) { a = randInt(3, 9) * 100 + randInt(1, 5); b = randInt(125, a - 80); }
+        else { a = randInt(2, 8) * 1000 + randInt(1, 6); b = randInt(Math.floor(a * 0.25), Math.floor(a * 0.72)); }
+        return { kind: 'col_sub', a: a, b: b, ans: a - b, hint: 'Идём справа налево. Если верхняя цифра меньше нижней — нажми «Занять десяток»!' };
+      }
+      if (topic === 'col_add') {
+        var mn = g <= 2 ? 25 : g === 3 ? 185 : 1450;
+        var mx = g <= 2 ? 79 : g === 3 ? 690 : 5999;
+        var x = randInt(mn, mx), y = randInt(mn, mx);
+        return { kind: 'col_add', a: x, b: y, ans: x + y, hint: 'Складывай справа налево. Если сумма 10 или больше — 1 переносится в следующий разряд!' };
+      }
+      if (topic === 'col_mul') {
+        if (g <= 3) {
+          var m1 = randInt(12, 249), m2 = randInt(2, 9);
+          return { kind: 'col_mul', a: m1, b: m2, ans: m1 * m2, hint: 'Умножь верхнее число на нижнее.' };
+        }
+        var ma = randInt(123, 389), mb = randInt(12, 34);
+        return { kind: 'col_mul', a: ma, b: mb, ans: ma * mb, hint: 'Сначала умножь на единицы, затем на десятки (со сдвигом), потом сложи!' };
+      }
+      if (topic === 'col_div') {
+        var d = randInt(2, g <= 3 ? 6 : 9);
+        var trap = g >= 3 && Math.random() < 0.65;
+        var q = trap ? (randInt(1, 4) * 100 + randInt(1, 9)) : randInt(112, 345);
+        return { kind: 'col_div', a: d * q, b: d, ans: q, hint: 'Если снесённая цифра меньше ' + d + ', обязательно поставь 0 в ответ!' };
+      }
+      if (topic === 'simple') {
+        var ops = ['+', '-', '*', '/'];
+        var op = ops[randInt(0, 3)];
+        if (op === '+') { var s1 = randInt(8, 45), s2 = randInt(6, 39); return { kind: 'number', q: s1 + ' + ' + s2 + ' = ?', ans: s1 + s2, hint: 'Сложи десятки и единицы.' }; }
+        if (op === '-') { var d1 = randInt(25, 85), d2 = randInt(8, d1 - 5); return { kind: 'number', q: d1 + ' − ' + d2 + ' = ?', ans: d1 - d2, hint: 'Вычитай по частям.' }; }
+        if (op === '*') { var u1 = randInt(2, 9), u2 = randInt(2, 9); return { kind: 'number', q: u1 + ' × ' + u2 + ' = ?', ans: u1 * u2, hint: 'Таблица умножения.' }; }
+        var dv = randInt(2, 9), dq = randInt(2, 12);
+        return { kind: 'number', q: (dv * dq) + ' : ' + dv + ' = ?', ans: dq, hint: 'Какое число при умножении на ' + dv + ' даст ' + (dv * dq) + '?' };
+      }
+      if (topic === 'fractions') {
+        var den = randInt(4, 12), n1 = randInt(1, den - 2), n2 = randInt(1, den - n1);
+        return { kind: 'quiz', q: 'Вычисли сумму дробей:\n' + n1 + '/' + den + ' + ' + n2 + '/' + den + ' = ?', opts: shuffle([(n1 + n2) + '/' + den, (n1 + n2) + '/' + (den * 2), Math.max(1, n1 - n2) + '/' + den, (n1 + n2 + 1) + '/' + den]), ans: (n1 + n2) + '/' + den, hint: 'Складывай только числители (верхние числа).' };
+      }
+      if (topic === 'equations') {
+        var ex = randInt(3, 30), ea = randInt(4, 25);
+        return { kind: 'number', q: 'Реши уравнение:\nx + ' + ea + ' = ' + (ex + ea), ans: ex, hint: 'x = ' + (ex + ea) + ' − ' + ea + '.' };
+      }
+      if (topic === 'geometry') {
+        var w = randInt(3, 8), h = randInt(2, 6), isArea = Math.random() < 0.5;
+        return { kind: 'geometry', w: w, h: h, isArea: isArea, q: (isArea ? 'Найди ПЛОЩАДЬ (S) прямоугольника ' : 'Найди ПЕРИМЕТР (P) прямоугольника ') + w + ' × ' + h + ' см:', ans: isArea ? w * h : 2 * (w + h), hint: isArea ? 'S = длина × ширина' : 'P = (длина + ширина) × 2' };
+      }
+      var v = randInt(40, 80), t = randInt(2, 5);
+      return { kind: 'number', q: 'Автобус едет со скоростью ' + v + ' км/ч. Сколько км он проедет за ' + t + ' ч?', ans: v * t, hint: 'S = v × t = ' + v + ' × ' + t + '.' };
+    }
+
+    /* =====================================================================
+       6. ОТРИСОВКА ВОПРОСОВ И КЛАВИАТУРЫ
+       ===================================================================== */
+    function renderCurrentQuestion() {
+      var q = state.questions[state.qIndex];
+      state.answered = false;
+      document.getElementById('q-current').textContent = state.qIndex + 1;
+      document.getElementById('progress-fill').style.width = Math.round((state.qIndex / state.questions.length) * 100) + '%';
+      document.getElementById('hint-box').classList.add('hidden');
+      document.getElementById('feedback-box').classList.add('hidden');
+      document.getElementById('btn-next').classList.add('hidden');
+      document.getElementById('step-banner').classList.add('hidden');
+      document.getElementById('numpad-wrap').classList.add('hidden');
+      document.getElementById('btn-check').classList.remove('hidden');
+
+      if (q.kind === 'col_sub') { initColSub(q); document.getElementById('btn-check').classList.add('hidden'); }
+      else if (q.kind === 'col_add') { initColAdd(q); document.getElementById('btn-check').classList.add('hidden'); }
+      else if (q.kind === 'col_mul') { initColMul(q); document.getElementById('btn-check').classList.add('hidden'); }
+      else if (q.kind === 'col_div') { initColDiv(q); document.getElementById('btn-check').classList.add('hidden'); }
+      else if (q.kind === 'quiz') { renderQuiz(q); document.getElementById('btn-check').classList.add('hidden'); }
+      else if (q.kind === 'geometry') { renderGeometry(q); }
+      else { renderNumberTask(q); }
+    }
+
+    function setBanner(html, cls) {
+      var b = document.getElementById('step-banner');
+      b.className = 'step-banner' + (cls ? ' ' + cls : '');
+      b.innerHTML = html;
+      b.classList.remove('hidden');
+    }
+
+    function renderNumpad(onDigit, onDel, onOk) {
+      var wrap = document.getElementById('numpad-wrap');
+      wrap.classList.remove('hidden');
+      var digits = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+      var html = '';
+      for (var i = 0; i < digits.length; i++) {
+        html += '<button class="num-key" onclick="handleNumKey(' + digits[i] + ')">' + digits[i] + '</button>';
+      }
+      html += '<button class="num-key key-del" onclick="handleDelKey()">⌫</button>';
+      html += '<button class="num-key key-ok" onclick="submitCurrentInput()">Готово ✓</button>';
+      wrap.innerHTML = html;
+      window._numKeyCb = onDigit;
+      window._delKeyCb = onDel;
+      window._okKeyCb = onOk;
+    }
+
+    function handleNumKey(d) { playSound('click'); if (window._numKeyCb) window._numKeyCb(String(d)); }
+    function handleDelKey() { playSound('click'); if (window._delKeyCb) window._delKeyCb(); }
+    function submitCurrentInput() {
+      if (window._okKeyCb) window._okKeyCb();
+      else checkSimpleNumber();
+    }
+
+    /* =====================================================================
+       7. ВЫЧИТАНИЕ В СТОЛБИК (С ЗАЙМОМ У НУЛЕЙ)
+       ===================================================================== */
+    function initColSub(q) {
+      var aStr = String(q.a);
+      var len = aStr.length;
+      var top = aStr.split('').map(Number);
+      var bStr = String(q.b);
+      while (bStr.length < len) bStr = '0' + bStr;
+      var bot = bStr.split('').map(Number);
+      var notes = [], result = [];
+      for (var i = 0; i < len; i++) { notes.push(''); result.push(''); }
+      state.stepState = { len: len, top: top, bot: bot, notes: notes, result: result, col: len - 1, needBorrow: false, aStr: aStr, bLen: String(q.b).length };
+      state.stepState.needBorrow = top[len - 1] < bot[len - 1];
+      renderColSub();
+      renderNumpad(
+        function (d) {
+          if (state.stepState.needBorrow) { showFeedbackErr('Сначала нажми «Занять десяток»!'); return; }
+          state.stepState.result[state.stepState.col] = d;
+          renderColSub();
+        },
+        function () { state.stepState.result[state.stepState.col] = ''; renderColSub(); },
+        verifyColSubStep
+      );
+    }
+
+    function doBorrow() {
+      var s = state.stepState;
+      if (!s.needBorrow) return;
+      var k = s.col - 1;
+      while (k >= 0 && s.top[k] === 0) k--;
+      if (k < 0) return;
+      playSound('borrow');
+      s.top[k] -= 1;
+      s.notes[k] = s.notes[k] ? s.notes[k] + ' •' : '•';
+      for (var i = k + 1; i < s.col; i++) { s.top[i] = 9; s.notes[i] = '9'; }
+      s.top[s.col] += 10;
+      s.notes[s.col] = '+10';
+      s.needBorrow = false;
+      document.getElementById('feedback-box').classList.add('hidden');
+      renderColSub();
+    }
+
+    function renderColSub() {
+      var s = state.stepState;
+      if (s.needBorrow) {
+        setBanner('<span>⚠️ ' + s.top[s.col] + ' меньше ' + s.bot[s.col] + '! Нужно занять десяток слева.</span>' +
+          '<button class="btn btn-warning btn-sm" onclick="doBorrow()">⬅ Занять десяток</button>', 'warn');
+      } else {
+        setBanner('<span>Шаг ' + (s.len - s.col) + ' из ' + s.len + ': вычитаем <b>' + s.top[s.col] + ' − ' + s.bot[s.col] + ' = ?</b></span>', '');
+      }
+      var notesRow = '', topRow = '', botRow = '', resRow = '';
+      for (var i = 0; i < s.len; i++) {
+        var n = s.notes[i];
+        var clsN = n === '9' ? ' nine' : (n === '+10' ? ' plus10' : '');
+        notesRow += '<span class="carry-cell">' + (n ? '<span class="carry-badge' + clsN + '">' + n + '</span>' : '') + '</span>';
+        var hl = i === s.col ? ' highlight-col' : '';
+        topRow += '<span class="digit-cell' + hl + '">' + s.aStr[i] + '</span>';
+        botRow += '<span class="digit-cell' + hl + '">' + (i >= s.len - s.bLen ? s.bot[i] : '') + '</span>';
+        var rCls = i === s.col ? ' active' : (s.result[i] !== '' ? ' done' : '');
+        resRow += '<span class="digit-cell answer-slot' + rCls + '">' + s.result[i] + '</span>';
+      }
+      document.getElementById('arena').innerHTML =
+        '<div class="col-board">' +
+        '<div class="col-row"><span class="carry-cell" style="width:26px"></span>' + notesRow + '</div>' +
+        '<div class="col-row"><span class="digit-cell op"></span>' + topRow + '</div>' +
+        '<div class="col-row"><span class="digit-cell op">−</span>' + botRow + '</div>' +
+        '<div class="col-line"></div>' +
+        '<div class="col-row"><span class="digit-cell op"></span>' + resRow + '</div>' +
+        '</div>';
+    }
+
+    function verifyColSubStep() {
+      var s = state.stepState;
+      if (s.needBorrow) { showFeedbackErr('Сначала нажми «Занять десяток»!'); return; }
+      var val = s.result[s.col];
+      if (val === '') return;
+      var exp = s.top[s.col] - s.bot[s.col];
+      if (Number(val) === exp) {
+        playSound('step');
+        document.getElementById('feedback-box').classList.add('hidden');
+        if (s.col > 0) {
+          s.col -= 1;
+          s.needBorrow = s.top[s.col] < s.bot[s.col];
+          renderColSub();
+        } else {
+          finishQuestion(true, 'Отлично! Ответ: ' + state.questions[state.qIndex].ans);
+        }
+      } else {
+        s.result[s.col] = '';
+        renderColSub();
+        showFeedbackErr('Подумай: сколько будет ' + s.top[s.col] + ' − ' + s.bot[s.col] + '?');
+      }
+    }
+
+    /* =====================================================================
+       8. СЛОЖЕНИЕ В СТОЛБИК
+       ===================================================================== */
+    function initColAdd(q) {
+      var aLen = String(q.a).length, bLen = String(q.b).length;
+      var len = Math.max(aLen, bLen) + 1;
+      var aStr = String(q.a), bStr = String(q.b);
+      while (aStr.length < len) aStr = '0' + aStr;
+      while (bStr.length < len) bStr = '0' + bStr;
+      var carry = [], result = [];
+      for (var i = 0; i < len; i++) { carry.push(0); result.push(''); }
+      state.stepState = { len: len, top: aStr.split('').map(Number), bot: bStr.split('').map(Number), carry: carry, result: result, col: len - 1, aLen: aLen, bLen: bLen };
+      renderColAdd();
+      renderNumpad(
+        function (d) { state.stepState.result[state.stepState.col] = d; renderColAdd(); },
+        function () { state.stepState.result[state.stepState.col] = ''; renderColAdd(); },
+        verifyColAddStep
+      );
+    }
+
+    function renderColAdd() {
+      var s = state.stepState;
+      var carryTxt = s.carry[s.col] ? ' + ' + s.carry[s.col] + ' (в уме)' : '';
+      setBanner('<span>Складываем: <b>' + s.top[s.col] + ' + ' + s.bot[s.col] + carryTxt + '</b> — впиши последнюю цифру.</span>', '');
+      var cRow = '', tRow = '', bRow = '', rRow = '';
+      for (var i = 0; i < s.len; i++) {
+        cRow += '<span class="carry-cell">' + (s.carry[i] ? '<span class="carry-badge">+' + s.carry[i] + '</span>' : '') + '</span>';
+        var hl = i === s.col ? ' highlight-col' : '';
+        tRow += '<span class="digit-cell' + hl + '">' + (i >= s.len - s.aLen ? s.top[i] : '') + '</span>';
+        bRow += '<span class="digit-cell' + hl + '">' + (i >= s.len - s.bLen ? s.bot[i] : '') + '</span>';
+        var rCls = i === s.col ? ' active' : (s.result[i] !== '' ? ' done' : '');
+        rRow += '<span class="digit-cell answer-slot' + rCls + '">' + s.result[i] + '</span>';
+      }
+      document.getElementById('arena').innerHTML =
+        '<div class="col-board">' +
+        '<div class="col-row"><span class="carry-cell" style="width:26px"></span>' + cRow + '</div>' +
+        '<div class="col-row"><span class="digit-cell op"></span>' + tRow + '</div>' +
+        '<div class="col-row"><span class="digit-cell op" style="color:var(--green-dark)">+</span>' + bRow + '</div>' +
+        '<div class="col-line"></div>' +
+        '<div class="col-row"><span class="digit-cell op"></span>' + rRow + '</div>' +
+        '</div>';
+    }
+
+    function verifyColAddStep() {
+      var s = state.stepState;
+      var val = s.result[s.col];
+      if (val === '') return;
+      var sum = s.top[s.col] + s.bot[s.col] + s.carry[s.col];
+      var exp = sum % 10, nc = Math.floor(sum / 10);
+      if (Number(val) === exp) {
+        playSound('step');
+        document.getElementById('feedback-box').classList.add('hidden');
+        if (s.col > 0) s.carry[s.col - 1] = nc;
+        if (s.col === 1 && s.top[0] === 0 && s.bot[0] === 0 && nc === 0) {
+          finishQuestion(true, 'Отлично! Сумма: ' + state.questions[state.qIndex].ans);
+        } else if (s.col > 0) {
+          s.col -= 1; renderColAdd();
+        } else {
+          finishQuestion(true, 'Отлично! Сумма: ' + state.questions[state.qIndex].ans);
+        }
+      } else {
+        s.result[s.col] = ''; renderColAdd();
+        showFeedbackErr('Сумма = ' + sum + '. Впиши последнюю цифру (' + exp + ').');
+      }
+    }
+
+    /* =====================================================================
+       9. УМНОЖЕНИЕ В СТОЛБИК
+       ===================================================================== */
+    function initColMul(q) {
+      var two = q.b >= 10;
+      var u = q.b % 10, t = Math.floor(q.b / 10);
+      var p1 = q.a * u, p2 = two ? q.a * t : 0;
+      var steps = two ? [
+        { label: 'Этап 1 из 3: умножь ' + q.a + ' × ' + u, expected: String(p1), id: 'p1' },
+        { label: 'Этап 2 из 3: умножь ' + q.a + ' × ' + t + ' (со сдвигом ←)', expected: String(p2), id: 'p2' },
+        { label: 'Этап 3 из 3: сложи ' + p1 + ' + ' + (p2 * 10), expected: String(q.ans), id: 'ans' }
+      ] : [{ label: 'Умножь ' + q.a + ' × ' + q.b + ' и впиши ответ:', expected: String(q.ans), id: 'ans' }];
+      state.stepState = { q: q, two: two, steps: steps, idx: 0, values: { p1: '', p2: '', ans: '' } };
+      renderColMul();
+      renderNumpad(
+        function (d) { var st = state.stepState.steps[state.stepState.idx]; if (state.stepState.values[st.id].length < 7) { state.stepState.values[st.id] += d; renderColMul(); } },
+        function () { var st = state.stepState.steps[state.stepState.idx]; state.stepState.values[st.id] = state.stepState.values[st.id].slice(0, -1); renderColMul(); },
+        verifyColMulStep
+      );
+    }
+
+    function renderColMul() {
+      var s = state.stepState;
+      var cur = s.steps[s.idx];
+      setBanner('<span>' + cur.label + '</span>', '');
+      var aHtml = '', bHtml = '';
+      var aStr = String(s.q.a), bStr = String(s.q.b);
+      for (var i = 0; i < aStr.length; i++) aHtml += '<span class="digit-cell">' + aStr[i] + '</span>';
+      for (var j = 0; j < bStr.length; j++) bHtml += '<span class="digit-cell">' + bStr[j] + '</span>';
+      var body = '<div class="col-row"><span class="digit-cell op-mul"></span>' + aHtml + '</div>' +
+        '<div class="col-row"><span class="digit-cell op-mul">×</span>' + bHtml + '</div>' +
+        '<div class="col-line"></div>';
+      function slot(val, act, extra) {
+        var c = act ? ' active' : (val ? ' done' : '');
+        return '<div class="col-row" style="margin-top:4px; justify-content:flex-end;">' +
+          '<span class="digit-cell answer-slot' + c + '" style="width:auto; min-width:130px; padding:0 10px; justify-content:flex-end;">' + (val || '?') + '</span>' + (extra || '') + '</div>';
+      }
+      if (s.two) {
+        body += slot(s.values.p1, cur.id === 'p1', '');
+        body += slot(s.values.p2, cur.id === 'p2', '<span class="digit-cell empty-shift">0</span>');
+        body += '<div class="col-line"></div>';
+        body += slot(s.values.ans, cur.id === 'ans', '');
+      } else {
+        body += slot(s.values.ans, true, '');
+      }
+      document.getElementById('arena').innerHTML = '<div class="col-board">' + body + '</div>';
+    }
+
+    function verifyColMulStep() {
+      var s = state.stepState;
+      var cur = s.steps[s.idx];
+      var val = s.values[cur.id];
+      if (!val) return;
+      if (Number(val) === Number(cur.expected)) {
+        playSound('step');
+        document.getElementById('feedback-box').classList.add('hidden');
+        if (s.idx + 1 < s.steps.length) { s.idx += 1; renderColMul(); }
+        else finishQuestion(true, 'Молодец! ' + s.q.a + ' × ' + s.q.b + ' = ' + s.q.ans);
+      } else {
+        s.values[cur.id] = ''; renderColMul();
+        showFeedbackErr('Проверь расчёт для этого шага.');
+      }
+    }
+
+    /* =====================================================================
+       10. ДЕЛЕНИЕ УГОЛКОМ (БЕЗ ОБРАТНЫХ КАВЫЧЕК!)
+       ===================================================================== */
+    function initColDiv(q) {
+      var digits = String(q.a).split('').map(Number);
+      var d = q.b;
+      var steps = [];
+      var pos = 0, cur = digits[0];
+      if (cur < d && digits.length > 1) { pos = 1; cur = cur * 10 + digits[1]; }
+      var firstPosEnd = pos, qBuilt = '', logLines = [];
+
+      while (true) {
+        var qDigit = Math.floor(cur / d);
+        var prod = qDigit * d;
+        var rem = cur - prod;
+        var isZeroTrap = qDigit === 0;
+        steps.push({ cur: cur, qDigit: qDigit, prod: prod, rem: rem, isZeroTrap: isZeroTrap, qBefore: qBuilt, logBefore: logLines.slice() });
+        qBuilt += String(qDigit);
+        if (!isZeroTrap) logLines.push({ prod: prod, rem: rem });
+        if (pos + 1 >= digits.length) break;
+        pos += 1;
+        cur = rem * 10 + digits[pos];
+      }
+
+      state.stepState = { q: q, digits: digits, d: d, firstPosEnd: firstPosEnd, steps: steps, sIdx: 0, phase: 'q', buf: '' };
+      renderColDiv();
+      renderNumpad(
+        function (ch) { state.stepState.buf += ch; renderColDiv(); },
+        function () { state.stepState.buf = state.stepState.buf.slice(0, -1); renderColDiv(); },
+        verifyColDivStep
+      );
+    }
+
+    function renderColDiv() {
+      var s = state.stepState;
+      var st = s.steps[s.sIdx];
+      var msg = '';
+      if (s.phase === 'q') {
+        msg = st.isZeroTrap
+          ? '⚠️ Ловушка нуля! Число <b>' + st.cur + '</b> меньше <b>' + s.d + '</b>. Поставь <b>0</b> в ответ!'
+          : 'Сколько раз <b>' + s.d + '</b> помещается в <b>' + st.cur + '</b>?';
+      } else if (s.phase === 'prod') {
+        msg = 'Умножь: <b>' + st.qDigit + ' × ' + s.d + ' = ?</b>';
+      } else {
+        msg = 'Вычти: <b>' + st.cur + ' − ' + st.prod + ' = ?</b>';
+      }
+      setBanner('<span>' + msg + '</span>', (st.isZeroTrap && s.phase === 'q') ? 'warn' : '');
+
+      var divHtml = '';
+      for (var i = 0; i < s.digits.length; i++) {
+        var cls = (i <= s.firstPosEnd && s.sIdx === 0) ? 'sel' : '';
+        divHtml += '<span class="' + cls + '">' + s.digits[i] + '</span>';
+      }
+
+      var qDisplay = st.qBefore + (s.phase === 'q'
+        ? '<span style="background:#dbeafe; border:2px solid #2563eb; border-radius:8px; padding:0 8px;">' + (s.buf || '?') + '</span>'
+        : '<span style="color:#059669">' + st.qDigit + '</span>');
+
+      var logHtml = '';
+      for (var j = 0; j < st.logBefore.length; j++) {
+        var l = st.logBefore[j];
+        logHtml += '<div>−' + l.prod + '</div><div class="ugolok-sub-line">' + l.rem + '</div>';
+      }
+      if (s.phase === 'prod') {
+        logHtml += '<div>−<span style="background:#dbeafe; border:2px solid #2563eb; border-radius:6px; padding:0 6px;">' + (s.buf || '?') + '</span></div>';
+      } else if (s.phase === 'rem') {
+        logHtml += '<div>−' + st.prod + '</div><div><span style="background:#dbeafe; border:2px solid #2563eb; border-radius:6px; padding:0 6px;">' + (s.buf || '?') + '</span></div>';
+      }
+
+      document.getElementById('arena').innerHTML =
+        '<div class="ugolok-wrap">' +
+        '<div class="ugolok-left">' +
+        '<div class="ugolok-dividend">' + divHtml + '</div>' +
+        '<div class="ugolok-step-log">' + logHtml + '</div>' +
+        '</div>' +
+        '<div class="ugolok-right">' +
+        '<div class="ugolok-divisor">' + s.d + '</div>' +
+        '<div class="ugolok-quotient">' + qDisplay + '</div>' +
+        '</div>' +
+        '</div>';
+    }
+
+    function verifyColDivStep() {
+      var s = state.stepState;
+      var st = s.steps[s.sIdx];
+      if (s.buf === '') return;
+
+      if (s.phase === 'q') {
+        if (Number(s.buf) === st.qDigit) {
+          playSound('step'); s.buf = ''; document.getElementById('feedback-box').classList.add('hidden');
+          if (st.isZeroTrap) {
+            if (s.sIdx + 1 < s.steps.length) { s.sIdx += 1; s.phase = 'q'; renderColDiv(); }
+            else finishQuestion(true, 'Отлично! ' + s.q.a + ' : ' + s.d + ' = ' + s.q.ans);
+          } else { s.phase = 'prod'; renderColDiv(); }
+        } else {
+          s.buf = ''; renderColDiv();
+          showFeedbackErr(st.isZeroTrap ? 'Нужно поставить 0 в ответ!' : 'Сколько раз ' + s.d + ' поместится в ' + st.cur + '?');
+        }
+      } else if (s.phase === 'prod') {
+        if (Number(s.buf) === st.prod) {
+          playSound('step'); s.buf = ''; s.phase = 'rem'; document.getElementById('feedback-box').classList.add('hidden'); renderColDiv();
+        } else {
+          s.buf = ''; renderColDiv(); showFeedbackErr('Проверь умножение: ' + st.qDigit + ' × ' + s.d + ' = ?');
+        }
+      } else {
+        if (Number(s.buf) === st.rem) {
+          playSound('step'); s.buf = ''; document.getElementById('feedback-box').classList.add('hidden');
+          if (s.sIdx + 1 < s.steps.length) { s.sIdx += 1; s.phase = 'q'; renderColDiv(); }
+          else finishQuestion(true, 'Браво! ' + s.q.a + ' : ' + s.d + ' = ' + s.q.ans);
+        } else {
+          s.buf = ''; renderColDiv(); showFeedbackErr('Проверь вычитание: ' + st.cur + ' − ' + st.prod + ' = ?');
+        }
+      }
+    }
+
+    /* =====================================================================
+       11. ПРОСТЫЕ ПРИМЕРЫ, ГЕОМЕТРИЯ И ВИКТОРИНА
+       ===================================================================== */
+    function renderNumberTask(q) {
+      document.getElementById('arena').innerHTML =
+        '<div class="quiz-prompt">' + q.q + '</div>' +
+        '<input id="simple-inp" class="text-ans-input" type="number" inputmode="numeric" placeholder="?" />';
+      window._okKeyCb = checkSimpleNumber;
+      var inp = document.getElementById('simple-inp');
+      if (inp) inp.focus();
+    }
+
+    function renderGeometry(q) {
+      var cells = '';
+      for (var i = 0; i < q.w * q.h; i++) cells += '<div class="geo-cell"></div>';
+      document.getElementById('arena').innerHTML =
+        '<div class="quiz-prompt">' + q.q + '</div>' +
+        '<div style="display:flex; align-items:center; gap:12px;">' +
+        '<div style="font-weight:800; color:var(--blue-dark);">' + q.h + ' см</div>' +
+        '<div><div class="geo-grid" style="grid-template-columns: repeat(' + q.w + ', 24px);">' + cells + '</div>' +
+        '<div style="text-align:center; font-weight:800; color:var(--blue-dark); margin-top:4px;">' + q.w + ' см</div></div></div>' +
+        '<input id="simple-inp" class="text-ans-input" type="number" inputmode="numeric" placeholder="?" />';
+      window._okKeyCb = checkSimpleNumber;
+    }
+
+    function checkSimpleNumber() {
+      if (state.answered) return;
+      var q = state.questions[state.qIndex];
+      var inp = document.getElementById('simple-inp');
+      if (!inp || inp.value.trim() === '') return;
+      if (Number(inp.value.trim()) === Number(q.ans)) finishQuestion(true, 'Верно! Ответ: ' + q.ans);
+      else finishQuestion(false, 'Правильный ответ: ' + q.ans);
+    }
+
+    function renderQuiz(q) {
+      var codeHtml = '';
+      if (q.code) {
+        codeHtml = '<div class="code-editor">' +
+          '<div class="code-editor-bar">' +
+          '<span class="code-dots"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span></span>' +
+          '<span>' + (q.codeTitle || 'code.txt') + '</span></div>' +
+          '<div class="code-body">' + q.code + '</div></div>';
+      }
+      var optsHtml = '';
+      for (var i = 0; i < q.opts.length; i++) {
+        var opt = String(q.opts[i]);
+        optsHtml += '<button class="opt-btn" data-val="' + opt.replace(/"/g, '&quot;') + '" onclick="pickQuizOpt(this)">' + opt + '</button>';
+      }
+      document.getElementById('arena').innerHTML =
+        '<div class="quiz-prompt">' + q.q + '</div>' + codeHtml + '<div class="options-grid">' + optsHtml + '</div>';
+      window._okKeyCb = null;
+    }
+
+    function pickQuizOpt(btn) {
+      if (state.answered) return;
+      var q = state.questions[state.qIndex];
+      var val = btn.getAttribute('data-val');
+      var ok = String(val) === String(q.ans);
+      var all = document.querySelectorAll('.opt-btn');
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].getAttribute('data-val') === String(q.ans)) all[i].classList.add('correct');
+      }
+      if (!ok) btn.classList.add('wrong');
+      var extra = q.explain ? ' — ' + q.explain : '';
+      finishQuestion(ok, ok ? ('Верно!' + extra) : ('Правильный ответ: ' + q.ans + extra));
+    }
+
+    /* =====================================================================
+       12. ПОДСКАЗКИ, ЗАВЕРШЕНИЕ И ИТОГИ
+       ===================================================================== */
+    function showHint() {
+      playSound('click');
+      var q = state.questions[state.qIndex];
+      var hb = document.getElementById('hint-box');
+      hb.innerHTML = '💡 <b>Подсказка:</b> ' + q.hint;
+      hb.classList.remove('hidden');
+    }
+
+    function showFeedbackErr(msg) {
+      playSound('wrong');
+      var fb = document.getElementById('feedback-box');
+      fb.className = 'feedback-box err shake';
+      fb.innerHTML = '❌ ' + msg;
+      fb.classList.remove('hidden');
+    }
+
+    function finishQuestion(isOk, text) {
+      state.answered = true;
+      document.getElementById('btn-check').classList.add('hidden');
+      document.getElementById('numpad-wrap').classList.add('hidden');
+      document.getElementById('btn-next').classList.remove('hidden');
+
+      var key = state.topic === 'quiz' ? state.subject : state.topic;
+      if (!profile.topicStats[key]) profile.topicStats[key] = { total: 0, correct: 0 };
+      profile.topicStats[key].total += 1;
+
+      var fb = document.getElementById('feedback-box');
+      if (isOk) {
+        playSound('correct');
+        profile.topicStats[key].correct += 1;
+        profile.streak += 1;
+        if (profile.streak > profile.maxStreak) profile.maxStreak = profile.streak;
+        var xp = 15 + (profile.streak >= 3 ? 10 : 0) + (profile.plugins.blitz ? 15 : 0);
+        var coins = 5 + (profile.streak >= 3 ? 5 : 0);
+        profile.xp += xp; profile.coins += coins;
+        state.correctCount += 1; state.earnedXp += xp; state.earnedCoins += coins;
+        saveProfile();
+        fb.className = 'feedback-box ok';
+        fb.innerHTML = '✅ ' + text + ' (+' + xp + ' XP, +' + coins + ' 🪙)';
+      } else {
+        playSound('wrong');
+        profile.streak = 0;
+        saveProfile();
+        fb.className = 'feedback-box err';
+        fb.innerHTML = '❌ ' + text;
+      }
+      fb.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      playSound('click');
+      if (state.qIndex + 1 < state.questions.length) {
+        state.qIndex += 1; renderCurrentQuestion();
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      stopTimer();
+      playSound('win');
+      var total = state.questions.length || 1;
+      var acc = Math.round((state.correctCount / total) * 100);
+      document.getElementById('sum-acc').textContent = acc + '%';
+      document.getElementById('sum-xp').textContent = '+' + state.earnedXp;
+      document.getElementById('sum-coins').textContent = '+' + state.earnedCoins;
+      document.getElementById('sum-emoji').textContent = acc === 100 ? '🏆' : (acc >= 60 ? '🎉' : '💪');
+      document.getElementById('sum-title').textContent = acc === 100 ? 'Идеально! 5 с плюсом!' : (acc >= 60 ? 'Отличная работа!' : 'Хорошая тренировка!');
+      document.getElementById('sum-sub').textContent = 'Верно ' + state.correctCount + ' из ' + total + '.';
+      showScreen('screen-summary');
+    }
+
+    /* =====================================================================
+       13. МОДАЛКИ: ПЛАГИНЫ И ОТЧЁТ ДЛЯ УЧИТЕЛЯ
+       ===================================================================== */
+    function openPluginsScreen() {
+      playSound('click');
+      renderPluginsModal();
+      document.getElementById('modal-plugins').classList.remove('hidden');
+    }
+
+    function toggleBuiltinPlugin(id) {
+      playSound('click');
+      profile.plugins[id] = !profile.plugins[id];
+      applyDarkTheme();
+      saveProfile();
+      renderPluginsModal();
+      renderMenuSubjectContent();
+    }
+
+    function renderPluginsModal() {
+      var html = '';
+      for (var i = 0; i < BUILTIN_PLUGINS.length; i++) {
+        var p = BUILTIN_PLUGINS[i];
+        var on = !!profile.plugins[p.id];
+        html += '<div class="plugin-card"><div><div class="card-title">' + p.name + '</div><div class="card-desc">' + p.desc + '</div></div>' +
+          '<button class="toggle-btn ' + (on ? 'on' : 'off') + '" onclick="toggleBuiltinPlugin(\'' + p.id + '\')">' + (on ? 'ВКЛ' : 'ВЫКЛ') + '</button></div>';
+      }
+      document.getElementById('builtin-plugins-list').innerHTML = html;
+
+      var cHtml = '';
+      if (!profile.customPlugins.length) {
+        cHtml = '<div class="card-desc">Пока нет пользовательских плагинов.</div>';
+      } else {
+        for (var j = 0; j < profile.customPlugins.length; j++) {
+          var cp = profile.customPlugins[j];
+          cHtml += '<div class="plugin-card"><div><div class="card-title">📦 ' + cp.name + '</div><div class="card-desc">Предмет: ' + (TOPIC_LABELS[cp.subject] || cp.subject) + ' • Вопросов: ' + cp.questions.length + '</div></div>' +
+            '<button class="btn btn-light btn-sm" onclick="removeCustomPlugin(\'' + cp.id + '\')">Удалить</button></div>';
+        }
+      }
+      document.getElementById('custom-plugins-list').innerHTML = cHtml;
+    }
+
+    function fillPluginExample() {
+      var ex = {
+        name: 'Словарные слова',
+        subject: 'rus',
+        questions: [
+          { q: 'Какая буква пропущена в слове «к_р_ндаш»?', opts: ['а, а', 'о, а', 'а, о', 'о, о'], a: 'а, а', hint: 'Карандаш.' }
+        ]
+      };
+      document.getElementById('plugin-json-input').value = JSON.stringify(ex, null, 2);
+    }
+
+    function installCustomPlugin() {
+      var msg = document.getElementById('plugin-msg');
+      msg.classList.remove('hidden');
+      try {
+        var obj = JSON.parse(document.getElementById('plugin-json-input').value.trim());
+        if (!obj.name || !obj.subject || !Array.isArray(obj.questions) || !obj.questions.length) {
+          throw new Error('Нужны поля name, subject и непустой массив questions.');
+        }
+        profile.customPlugins.push({ id: 'cp_' + Date.now(), name: String(obj.name), subject: String(obj.subject), questions: obj.questions });
+        saveProfile();
+        renderPluginsModal();
+        renderMenuSubjectContent();
+        msg.className = 'feedback-box ok';
+        msg.textContent = '✅ Плагин «' + obj.name + '» добавлен!';
+        playSound('correct');
+      } catch (e) {
+        msg.className = 'feedback-box err';
+        msg.textContent = '❌ Ошибка JSON: ' + e.message;
+        playSound('wrong');
+      }
+    }
+
+    function removeCustomPlugin(id) {
+      playSound('click');
+      var next = [];
+      for (var i = 0; i < profile.customPlugins.length; i++) {
+        if (profile.customPlugins[i].id !== id) next.push(profile.customPlugins[i]);
+      }
+      profile.customPlugins = next;
+      saveProfile();
+      renderPluginsModal();
+      renderMenuSubjectContent();
+    }
+
+    function openTeacherReport() {
+      playSound('click');
+      var total = 0, correct = 0, rows = '';
+      for (var key in profile.topicStats) {
+        var st = profile.topicStats[key];
+        total += st.total; correct += st.correct;
+        var pct = st.total ? Math.round((st.correct / st.total) * 100) : 0;
+        rows += '<tr><td><b>' + (TOPIC_LABELS[key] || key) + '</b></td><td>' + st.total + '</td><td>' + st.correct + '</td><td><b>' + pct + '%</b></td></tr>';
+      }
+      document.getElementById('tr-total').textContent = total;
+      document.getElementById('tr-acc').textContent = (total ? Math.round((correct / total) * 100) : 0) + '%';
+      document.getElementById('tr-best').textContent = profile.maxStreak;
+      document.getElementById('tr-tbody').innerHTML = rows || '<tr><td colspan="4" style="text-align:center; color:#64748b;">Пока нет решённых заданий.</td></tr>';
+      document.getElementById('modal-teacher').classList.remove('hidden');
+    }
+
+    function openSupportModal() {
+      playSound('click');
+      var msg = document.getElementById('support-copy-msg');
+      if (msg) msg.classList.add('hidden');
+      document.getElementById('modal-support').classList.remove('hidden');
+    }
+
+    function copyAuthorNick(text, btn) {
+      playSound('click');
+      var msg = document.getElementById('support-copy-msg');
+      function showCopied() {
+        if (msg) {
+          msg.textContent = '✅ Скопировано: ' + text;
+          msg.classList.remove('hidden');
+        }
+        if (btn) {
+          var oldText = btn.textContent;
+          btn.textContent = 'Скопировано!';
+          setTimeout(function () { btn.textContent = oldText; }, 1600);
+        }
+      }
+      function fallbackCopy() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showCopied();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    window.openSupportModal = openSupportModal;
+    window.copyAuthorNick = copyAuthorNick;
+    window.openTeacherReport = openTeacherReport;
+    window.openPluginsScreen = openPluginsScreen;
+    window.closeModal = closeModal;
+
+    /* =====================================================================
+       14. СТАРТ ПРИЛОЖЕНИЯ
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', function () {
+      loadProfile();
+      renderSubjectsTabs();
+      renderCountries();
+      renderGrades();
+      renderMenuSubjectContent();
+    });
+  </script>
+</body>
+</html>
